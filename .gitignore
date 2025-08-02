@@ -1,0 +1,35 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Logs
+logs/
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# dotenv
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.local
+docker-compose.override.yml
+
+# VSCode
+.vscode/
+
+# Puppeteer Chromium cache
+.chromium/
+
+# Output
+dist/
+tmp/
