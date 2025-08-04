@@ -2,6 +2,7 @@ version: "3.8"
 
 services:
   screenshot-service:
+    build: .
     image: denisgmarques/site_screenshot:latest
     container_name: screenshot-service
     ports:

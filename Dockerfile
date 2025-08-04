@@ -29,13 +29,17 @@ WORKDIR /app
 
 # Copiar arquivos do projeto
 COPY package*.json ./
-COPY index.js .
+COPY tsconfig.json ./
 
 # Instalar dependências Node.js
 RUN npm install -g npm@11.5.2 && npm install
+
+COPY . .
+
+RUN npm run build
 
 # Expor porta
 EXPOSE 3000
 
 # Comando para iniciar o servidor
-CMD ["node", "index.js"]
+CMD ["node", "dist/index.js"]
