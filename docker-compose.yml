@@ -1,0 +1,11 @@
+version: "3.8"
+
+services:
+  screenshot-service:
+    image: denisgmarques/site_screenshot:latest
+    container_name: screenshot-service
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production

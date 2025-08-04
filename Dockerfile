@@ -19,6 +19,7 @@ RUN apt-get update && apt-get install -y \
   libxcomposite1 \
   libxdamage1 \
   libxrandr2 \
+  libgbm1 \
   xdg-utils \
   --no-install-recommends && \
   apt-get clean && rm -rf /var/lib/apt/lists/*
@@ -31,7 +32,7 @@ COPY package*.json ./
 COPY index.js .
 
 # Instalar dependências Node.js
-RUN npm install
+RUN npm install -g npm@11.5.2 && npm install
 
 # Expor porta
 EXPOSE 3000
