@@ -1,14 +1,14 @@
 import { Request, Response } from 'express';
-import { takeScreenshot } from './screenshot-service';
+import { IScreenshotService } from './screenshot-service.interface';
 
-export const screenshotController = async (req: Request, res: Response) => {
+export const createScreenshotController = (screenshotService: IScreenshotService) => async (req: Request, res: Response) => {
   const url = req.query.url as string;
   if (!url) {
     return res.status(400).send('Missing url parameter');
   }
 
   try {
-    const screenshotBuffer = await takeScreenshot(url);
+    const screenshotBuffer = await screenshotService.takeScreenshot({ url });
 
     res.set({
       'Content-Type': 'image/png',
